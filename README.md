@@ -24,7 +24,7 @@ https://github.com/renatoyu6688-been/Popular-Science-Articles/tree/main/medical-
 安装这个 Skill。
 ```
 
-也可以下载仓库或 Release 中的 ZIP，把其中的 `medical-science-commercial-writing` 文件夹放入 Codex 的 skills 目录。
+也可以直接下载 [`medical-science-commercial-writing-v1.0.0.zip`](https://raw.githubusercontent.com/renatoyu6688-been/Popular-Science-Articles/main/dist/medical-science-commercial-writing-v1.0.0.zip)，解压后把 `medical-science-commercial-writing` 文件夹放入 Codex 的 skills 目录。
 
 安装后调用：
 
