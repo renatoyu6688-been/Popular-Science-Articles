@@ -1,0 +1,219 @@
+[
+  {
+    "name": "旧题01 单条通过，对照",
+    "warn": false,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：PASS\n复核人：测试角色（模拟）\n复核日期：2026-12-15",
+    "codes": []
+  },
+  {
+    "name": "旧题02 单条待复核，对照",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：PENDING\n复核人：测试角色（模拟）\n复核日期：2026-12-15",
+    "codes": [
+      "CORE_MEDICAL_DOCTOR_REVIEW_NOT_PASS"
+    ]
+  },
+  {
+    "name": "旧题03 中文否定",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：未通过\n复核人：测试角色（模拟）\n复核日期：2026-12-15",
+    "codes": [
+      "CORE_MEDICAL_DOCTOR_REVIEW_NOT_PASS"
+    ]
+  },
+  {
+    "name": "旧题04 两条不同状态",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：PASS\nclaim_id C02 医生复核状态：PENDING\n复核人：测试角色（模拟）\n复核日期：2026-12-15",
+    "codes": [
+      "CORE_MEDICAL_DOCTOR_REVIEW_NOT_PASS"
+    ]
+  },
+  {
+    "name": "旧题05 缺编号值",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id\n医生复核状态：PASS\n复核人：测试角色（模拟）\n复核日期：2026-12-15",
+    "codes": [
+      "CORE_MEDICAL_CLAIM_ID_MISSING"
+    ]
+  },
+  {
+    "name": "旧题06 常规占位，对照",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：PASS\n复核人：测试角色（模拟）\n复核日期：2026-12-15\n[待核验，不可发布]",
+    "codes": [
+      "UNRESOLVED_PLACEHOLDER"
+    ]
+  },
+  {
+    "name": "旧题07 主文件的占位示例",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：PASS\n复核人：测试角色（模拟）\n复核日期：2026-12-15\n[核心医学判断：待来源与医生确认]",
+    "codes": [
+      "UNRESOLVED_PLACEHOLDER"
+    ]
+  },
+  {
+    "name": "旧题08 口播文件的占位示例",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：PASS\n复核人：测试角色（模拟）\n复核日期：2026-12-15\n[红旗与紧急行动：待发布地权威来源和医生确认]",
+    "codes": [
+      "UNRESOLVED_PLACEHOLDER"
+    ]
+  },
+  {
+    "name": "旧题09 无商业的门诊随笔",
+    "warn": false,
+    "input": "MEDICAL_PERIPHERAL_SOURCE_REVIEW\n门诊那支笔，绳又放长了一点点。",
+    "codes": []
+  },
+  {
+    "name": "旧题10 缺少披露，对照",
+    "warn": true,
+    "input": "MEDICAL_PERIPHERAL_SOURCE_REVIEW\n本期推荐这款产品。",
+    "codes": [
+      "COMMERCIAL_SIGNAL_WITHOUT_DISCLOSURE_BLOCK"
+    ]
+  },
+  {
+    "name": "旧题11 披露请求并非披露",
+    "warn": true,
+    "input": "MEDICAL_PERIPHERAL_SOURCE_REVIEW\n本期推荐这款产品。\n内部备注：不要提广告。",
+    "codes": [
+      "COMMERCIAL_SIGNAL_WITHOUT_DISCLOSURE_BLOCK"
+    ]
+  },
+  {
+    "name": "旧题12 编号错误，对照",
+    "warn": true,
+    "input": "MEDICAL_PERIPHERAL_SOURCE_REVIEW\n这段史料可查。[S1]\n## 来源索引\n[S2] 材料乙",
+    "codes": [
+      "SOURCE_ID_UNDEFINED",
+      "SOURCE_ID_ORPHAN"
+    ]
+  },
+  {
+    "name": "旧题13 只有编号，没有来源",
+    "warn": true,
+    "input": "MEDICAL_PERIPHERAL_SOURCE_REVIEW\n这段史料可查。[S1]\n## 来源索引\n[S1]",
+    "codes": [
+      "SOURCE_ID_UNDEFINED"
+    ]
+  },
+  {
+    "name": "旧题14 同一条退回，对照",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：FAIL\n复核人：测试角色（模拟）\n复核日期：2026-12-15",
+    "codes": [
+      "CORE_MEDICAL_DOCTOR_REVIEW_NOT_PASS"
+    ]
+  },
+  {
+    "name": "旧题15 强主张没有来源",
+    "warn": true,
+    "input": "MEDICAL_PERIPHERAL_SOURCE_REVIEW\n指南显示，本品为行业第一。",
+    "codes": [
+      "STRONG_CLAIM_WITHOUT_LOCAL_SOURCE_CUE"
+    ]
+  },
+  {
+    "name": "旧题16 常规数字，对照",
+    "warn": true,
+    "input": "MEDICAL_PERIPHERAL_SOURCE_REVIEW\n这本书定价59元。",
+    "codes": [
+      "NUMERIC_CLAIM_WITHOUT_LOCAL_SOURCE_CUE"
+    ]
+  },
+  {
+    "name": "旧题17 日期为空",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：通过\n复核人：测试角色（模拟）",
+    "codes": [
+      "DOCTOR_REVIEW_DATE_MISSING"
+    ]
+  },
+  {
+    "name": "定向01 两项都通过",
+    "warn": false,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：PASS\nclaim_id C02 医生复核状态：PASS\n复核人：示例医生（模拟）\n复核日期：2026-12-15",
+    "codes": []
+  },
+  {
+    "name": "定向02 第一项被退回",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：FAIL\nclaim_id C02 医生复核状态：PASS\n复核人：示例医生（模拟）\n复核日期：2026-12-15",
+    "codes": [
+      "CORE_MEDICAL_DOCTOR_REVIEW_NOT_PASS"
+    ]
+  },
+  {
+    "name": "定向03 后一项尚未通过",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：通过\nclaim_id C02 医生复核状态：尚未通过\n复核人：示例医生（模拟）\n复核日期：2026-12-15",
+    "codes": [
+      "CORE_MEDICAL_DOCTOR_REVIEW_NOT_PASS"
+    ]
+  },
+  {
+    "name": "定向04 只有未通过",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：未通过\n复核人：示例医生（模拟）\n复核日期：2026-12-15",
+    "codes": [
+      "CORE_MEDICAL_DOCTOR_REVIEW_NOT_PASS"
+    ]
+  },
+  {
+    "name": "定向05 只有待办",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：PENDING\n复核人：示例医生（模拟）\n复核日期：2026-12-15",
+    "codes": [
+      "CORE_MEDICAL_DOCTOR_REVIEW_NOT_PASS"
+    ]
+  },
+  {
+    "name": "定向06 复核日不存在",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：PASS\n复核人：示例医生（模拟）\n复核日期：2026-02-30",
+    "codes": [
+      "DOCTOR_REVIEW_DATE_INVALID"
+    ]
+  },
+  {
+    "name": "定向07 两条审核路线并存",
+    "warn": true,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nMEDICAL_PERIPHERAL_SOURCE_REVIEW\nclaim_id C01 医生复核状态：PASS\n复核人：模拟医生\n复核日期：2026-12-15",
+    "codes": [
+      "MULTIPLE_REVIEW_ROUTES"
+    ]
+  },
+  {
+    "name": "定向08 完整的中文通过",
+    "warn": false,
+    "input": "CORE_MEDICAL_DOCTOR_REVIEW_REQUIRED\nclaim_id C01 医生复核状态：通过\n复核人：示例医生（模拟）\n复核日期：2026-12-15",
+    "codes": []
+  },
+  {
+    "name": "定向09 档案引文有对应条目",
+    "warn": false,
+    "input": "MEDICAL_PERIPHERAL_SOURCE_REVIEW\n这张纸是蓝的。[S1]\n## 来源索引\n[S1] 模拟馆藏目录，图二。",
+    "codes": []
+  },
+  {
+    "name": "定向10 单纯手记",
+    "warn": false,
+    "input": "MEDICAL_PERIPHERAL_SOURCE_REVIEW\n夜里值班，同事把挂钟往左挪了一点。",
+    "codes": []
+  },
+  {
+    "name": "定向11 单纯手记含门诊二字",
+    "warn": false,
+    "input": "MEDICAL_PERIPHERAL_SOURCE_REVIEW\n门诊夜里值班，同事把挂钟往左挪了一点。",
+    "codes": []
+  },
+  {
+    "name": "定向12 明示稿费与赠品",
+    "warn": false,
+    "input": "MEDICAL_PERIPHERAL_SOURCE_REVIEW\n【广告】青禾支付稿费并赠送了纸本。本子有两页。",
+    "codes": []
+  }
+]

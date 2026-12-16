@@ -1,6 +1,6 @@
 interface:
   display_name: "文学性医疗科普与透明商业写作"
-  short_description: "用具象观察与舒展叙述写可信、可审计的医疗科普和透明商业内容"
-  default_prompt: "使用 $medical-science-commercial-writing 以具象观察、舒展叙述和自然嵌入的证据，创作一篇商业关系透明的医疗科普文章。"
+  short_description: "用日常中文讲清医学、数字和商业关系，写出有细节、有原声的科普与随笔"
+  default_prompt: "使用 $medical-science-commercial-writing 把这段医学科普写到小学三年级左右也能读懂，保留作者口气、适用条件和证据边界。"
 policy:
   allow_implicit_invocation: true
